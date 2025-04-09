@@ -5,12 +5,15 @@
 AudioBloomAI follows a modular architecture designed for performance, extensibility, and maintainability. The application is built on Swift 6 and targets macOS 15+.
 
 ### Core Components
-
 #### 1. AudioBloomCore
 The central module managing application state and coordination.
 
 - **Key Components**:
-  - `AudioBloomSettings`: Application configuration and persistence
+  - `AudioBridge`: Core audio processing bridge with modular architecture
+    - `PerformanceTracker`: Audio processing performance monitoring
+    - `FormatConverter`: Audio format conversion and normalization
+    - `AudioBridgeNotifications`: Notification system for state changes
+  - `Types`: Shared type definitions with Sendable conformance
   - `AudioDataPublisher`: Real-time data flow management
   - `VisualTheme`: Customizable visual appearance system
 
@@ -31,7 +34,6 @@ Manages real-time visualization using Metal.
   - Visualization Renderer
   - Effect Controller
   - State Management
-
 ## Technical Specifications
 
 ### Performance Requirements
@@ -39,12 +41,15 @@ Manages real-time visualization using Metal.
 - Low-latency visualization
 - Efficient resource management
 - Smooth effect transitions
-
+- Proper concurrency handling with Sendable types
+- Thread-safe performance monitoring
 ### Technology Stack
 - **Language**: Swift 6
 - **Graphics**: Metal
 - **Platform**: macOS 15+
 - **Build System**: Swift Package Manager
+- **Concurrency**: Swift structured concurrency with Sendable
+- **Audio Processing**: Accelerate framework and AVFoundation
 
 ### Data Flow
 1. Audio Input → AudioProcessor
@@ -53,7 +58,6 @@ Manages real-time visualization using Metal.
 4. Rendering → Screen Output
 
 ## Development Architecture
-
 ### Module Independence
 Each module is designed to be independently testable and maintainable:
 
@@ -61,6 +65,8 @@ Each module is designed to be independently testable and maintainable:
 - Clear public APIs
 - Minimal cross-module dependencies
 - Comprehensive unit tests
+- Component-level separation
+- Clean import hierarchies
 
 ### Extension Points
 The architecture supports future extensions through:
@@ -76,13 +82,16 @@ The architecture supports future extensions through:
 - Resource access management
 - Error handling and recovery
 - State persistence security
-
 ## Performance Optimization
 
 - Metal acceleration
 - Efficient memory management
 - Optimized render pipeline
 - Smart resource allocation
+- Modular component architecture
+- Properly separated concerns
+- Accelerate framework utilization
+- Thread safety with locking mechanisms
 
 ## Future Considerations
 

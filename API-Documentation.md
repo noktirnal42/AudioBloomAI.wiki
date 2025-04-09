@@ -1,17 +1,28 @@
 # API Documentation
 
 ## AudioBloomCore
-
-### AudioBloomSettings
+### VisualizationData
 
 ```swift
-public protocol AudioBloomSettings {
-    var audioConfiguration: AudioConfiguration { get set }
-    var visualizationPreferences: VisualizationPreferences { get set }
-    var performanceSettings: PerformanceSettings { get set }
+public struct VisualizationData: Sendable, Equatable {
+    public let values: [Float]
+    public let isSignificantEvent: Bool
+    public let timestamp: Date
 }
 ```
 
+### AudioBridge.PerformanceMetrics
+
+```swift
+public struct PerformanceMetrics: Sendable {
+    public var framesPerSecond: Double
+    public var eventsPerMinute: Double
+    public var averageLatency: Double
+    public var errorRate: Double
+    public var averageProcessingTime: Double
+    public var conversionEfficiency: Double
+}
+```
 #### Key Components
 - Audio configuration management
 - Visualization preferences
@@ -100,16 +111,17 @@ public protocol VisualizationController {
 - Transition handling
 - Parameter control
 - State coordination
-
 ## Data Types
 
 ### AudioData
 
 ```swift
-public struct AudioData {
-    let timestamp: TimeInterval
-    let samples: [Float]
-    let format: AudioFormat
+public struct AudioData: Sendable {
+    public let samples: [Float]
+    public let levels: (left: Float, right: Float)
+    public let sampleRate: Double
+    public let timestamp: Date
+    public var frequencyData: [Float]
 }
 ```
 
@@ -133,17 +145,15 @@ public struct VisualizationEffect {
     var state: EffectState
 }
 ```
-
 ## Error Handling
 
-### AudioProcessingError
+### AudioBridge.AudioBridgeError
 
 ```swift
-public enum AudioProcessingError: Error {
-    case bufferOverflow
+public enum AudioBridgeError: Error, CustomStringConvertible, Sendable {
+    case connectionFailed
+    case dataConversionFailed
     case processingFailed
-    case invalidConfiguration
-    case resourceUnavailable
 }
 ```
 
@@ -171,7 +181,6 @@ public enum VisualizationError: Error {
 - Metal resource management
 - State transition handling
 - Memory constraints
-
 ## Best Practices
 
 ### Implementation Guidelines
@@ -184,7 +193,16 @@ public enum VisualizationError: Error {
 - Main thread usage
 - Background processing
 - Synchronization methods
-- Thread safety
+- Thread safety with Sendable conformance
+- Actor-based concurrency
+- Proper lock usage
+
+### Modular Design
+- Clear separation of concerns
+- Single responsibility principle
+- Clean import hierarchies
+- Minimal cross-component dependencies
+- Well-defined public interfaces
 
 ## Version Compatibility
 
